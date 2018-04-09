@@ -6,8 +6,12 @@ This is a short reference for installation of language servers listed in default
 
 ### JavaScript + Flow
 
-`npm i -g flow-language-server`
+`npm install -g flow-language-server`
 
 ### HTML, CSS, JSON
 
-`npm i -g vscode-{html,css,json}-languageserver-bin`
+`npm install -g vscode-{html,css,json}-languageserver-bin`
+
+### OCaml, ReasonML
+
+`npm install -g ocaml-language-server`
