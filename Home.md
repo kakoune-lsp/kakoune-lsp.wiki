@@ -1,1 +1,1 @@
-Welcome to the kak-lsp wiki!
+[[How to install servers]]
