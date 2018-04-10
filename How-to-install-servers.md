@@ -15,3 +15,7 @@ This is a short reference for installation of language servers listed in default
 ### OCaml, ReasonML
 
 `npm install -g ocaml-language-server`
+
+### Python
+
+`pip install 'python-language-server[all]'`
