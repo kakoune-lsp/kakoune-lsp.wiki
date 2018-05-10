@@ -4,6 +4,10 @@ This is a short reference for installation of language servers listed in default
 
 `rustup component add rls-preview rust-analysis rust-src`
 
+### C, C++
+
+See https://github.com/cquery-project/cquery/wiki/Getting-started
+
 ### JavaScript + Flow
 
 `npm install -g flow-language-server`
