@@ -20,6 +20,10 @@ See https://github.com/cquery-project/cquery/wiki/Getting-started
 
 `npm install -g ocaml-language-server`
 
+### Haskell
+
+See https://github.com/haskell/haskell-ide-engine#installation
+
 ### Python
 
 `pip install 'python-language-server[all]'`
