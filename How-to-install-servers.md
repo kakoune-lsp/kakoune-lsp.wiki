@@ -27,3 +27,7 @@ See https://github.com/haskell/haskell-ide-engine#installation
 ### Python
 
 `pip install 'python-language-server[all]'`
+
+### Go
+
+`go get -u github.com/sourcegraph/go-langserver`
