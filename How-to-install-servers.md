@@ -31,3 +31,19 @@ See https://github.com/haskell/haskell-ide-engine#installation
 ### Go
 
 `go get -u github.com/sourcegraph/go-langserver`
+
+### PHP
+
+See https://github.com/felixfbecker/php-language-server#installation
+
+Then in `kak-lsp.toml` add
+
+```toml
+[language.php]
+extensions = ["php"]
+roots = ["composer.json"]
+command = "php"
+args = ["path/to/php-language-server.php"]
+```
+
+Where you change `path/to/php-language-server.php` to the path to the `php-language-server.php` file. 
