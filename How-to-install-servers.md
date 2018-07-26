@@ -12,6 +12,16 @@ See https://github.com/cquery-project/cquery/wiki/Getting-started
 
 `npm install -g flow-language-server`
 
+or use Flow's built-in LSP server by changing `kak-lsp.toml`:
+
+```toml
+[language.javascript]
+extensions = ["js", "jsx"]
+roots = ["package.json"]
+command = "flow"
+args = ["lsp"]
+```
+
 ### HTML, CSS, JSON
 
 `npm install -g vscode-{html,css,json}-languageserver-bin`
