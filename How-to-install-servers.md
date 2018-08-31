@@ -61,3 +61,9 @@ Where you change `path/to/php-language-server.php` to the path to the `php-langu
 ### Bash
 
 `npm i -g bash-language-server`
+
+### Dart
+
+See https://github.com/natebosch/dart_language_server#installing
+
+`pub global activate dart_language_server`
