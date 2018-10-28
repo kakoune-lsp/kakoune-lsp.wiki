@@ -8,6 +8,17 @@ This is a short reference for installation of language servers listed in default
 
 See https://github.com/cquery-project/cquery/wiki/Getting-started
 
+If you prefer [ccls](https://github.com/MaskRay/ccls), change `language.c_cpp` section in `kak-lsp` to something like this:
+
+```toml
+[language.c_cpp]
+extensions = ["c", "h", "cc", "hh", "cpp", "hpp"]
+roots = ["compile_commands.json", ".ccls", ".git"]
+command = "ccls"
+```
+
+and refer https://github.com/MaskRay/ccls/wiki/Getting-started for installing and configuring ccls itself.
+
 ### JavaScript + Flow
 
 `npm install -g flow-language-server`
