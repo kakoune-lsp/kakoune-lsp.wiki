@@ -8,6 +8,8 @@ This is a short reference for installation of language servers listed in default
 
 See https://github.com/cquery-project/cquery/wiki/Getting-started
 
+`kak-lsp` supports semantic highlighting using cquery.
+
 If you prefer [ccls](https://github.com/MaskRay/ccls), change `language.c_cpp` section in `kak-lsp` to something like this:
 
 ```toml
@@ -18,6 +20,8 @@ command = "ccls"
 ```
 
 and refer https://github.com/MaskRay/ccls/wiki/Getting-started for installing and configuring ccls itself.
+
+`kak-lsp` nearly all ccls lsp extensions, including semantic highlighting, navigations, and special cross references. See the `ccls-{navigate,vars,inheritance,member,call}` kak functions for a reference. They are also described in the ccls wiki.
 
 ### JavaScript + Flow
 
