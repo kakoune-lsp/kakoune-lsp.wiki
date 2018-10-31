@@ -37,6 +37,18 @@ command = "flow"
 args = ["lsp"]
 ```
 
+### Typescript
+
+`npm install -g typescript-language-server`
+
+```toml
+[language.typescript]
+extensions = ["ts"]
+roots = ["package.json"]
+command = "typescript-language-server"
+args = ["--stdio"]
+```
+
 ### HTML, CSS, JSON
 
 `npm install -g vscode-{html,css,json}-languageserver-bin`
