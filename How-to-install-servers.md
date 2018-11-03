@@ -21,7 +21,7 @@ command = "ccls"
 
 and refer https://github.com/MaskRay/ccls/wiki/Getting-started for installing and configuring ccls itself.
 
-`kak-lsp` nearly all ccls lsp extensions, including semantic highlighting, navigations, and special cross references. See the `ccls-{navigate,vars,inheritance,member,call}` kak functions for a reference. They are also described in the ccls wiki.
+`kak-lsp`supports nearly all ccls lsp extensions, including semantic highlighting, navigations, and special cross references. See the `ccls-{navigate,vars,inheritance,member,call}` kak functions for a reference. They are also described in the ccls wiki.
 
 ### JavaScript + Flow
 
