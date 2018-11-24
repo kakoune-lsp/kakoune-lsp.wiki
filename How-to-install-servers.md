@@ -1,5 +1,8 @@
 This is a short reference for installation of language servers listed in default `kak-lsp.toml` configuration.
 
+Note: if you are using master HEAD and not the latest release, replace `extensions` option with `filetypes`.
+Todo: update this page after releasing that change.
+
 ### Rust
 
 `rustup component add rls-preview rust-analysis rust-src`
