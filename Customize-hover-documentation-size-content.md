@@ -1,4 +1,4 @@
-Since commit https://github.com/ul/kak-lsp/commit/a9bea91d54e0296f519fbae53f4084d6ef6daff6 just set `ls_hover_max_lines` option, like this:
+Since version 6.0.0 just set `ls_hover_max_lines` option, like this:
 
 ```
 set global ls_hover_max_lines 40 # update 40 with your preference of how many lines to cut
