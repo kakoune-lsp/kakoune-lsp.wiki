@@ -4,7 +4,7 @@ Since version 6.0.0 just set `ls_hover_max_lines` option, like this:
 set global ls_hover_max_lines 40 # update 40 with your preference of how many lines to cut
 ```
 
-Before that commit:
+Before that version:
 
 ```
 def -override -hidden lsp-show-hover -params 2 -docstring "Render hover info" %{ evaluate-commands %sh{
