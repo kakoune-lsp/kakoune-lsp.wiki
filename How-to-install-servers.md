@@ -1,8 +1,5 @@
 This is a short reference for installation of language servers listed in default `kak-lsp.toml` configuration.
 
-Note: if you are using master HEAD and not the latest release, replace `extensions` option with `filetypes`.
-Todo: update this page after releasing that change.
-
 ### Rust
 
 `rustup component add rls-preview rust-analysis rust-src`
@@ -17,7 +14,7 @@ If you prefer [ccls](https://github.com/MaskRay/ccls), change `language.c_cpp` s
 
 ```toml
 [language.c_cpp]
-extensions = ["c", "h", "cc", "hh", "cpp", "hpp"]
+filetypes = ["c", "cpp"]
 roots = ["compile_commands.json", ".ccls", ".git"]
 command = "ccls"
 ```
@@ -34,7 +31,7 @@ or use Flow's built-in LSP server by changing `kak-lsp.toml`:
 
 ```toml
 [language.javascript]
-extensions = ["js", "jsx"]
+filetypes = ["javascript"]
 roots = ["package.json"]
 command = "flow"
 args = ["lsp"]
@@ -49,7 +46,7 @@ npm install -g typescript-language-server
 
 ```toml
 [language.typescript]
-extensions = ["ts"]
+filetypes = ["typescript"]
 roots = ["package.json"]
 command = "typescript-language-server"
 args = ["--stdio"]
@@ -83,7 +80,7 @@ Then in `kak-lsp.toml` add
 
 ```toml
 [language.php]
-extensions = ["php"]
+filetypes = ["php"]
 roots = ["composer.json"]
 command = "php"
 args = ["path/to/php-language-server.php"]
@@ -102,4 +99,4 @@ See https://github.com/natebosch/dart_language_server#installing
 `pub global activate dart_language_server`
 
 ### D
-Install the [D Language Server](https://github.com/d-language-server/dls/blob/v0.18.2/README.md) by running `dub fetch dls`, then `dub run dls:bootstrap`.  The second command will print the location where dub installed the server.  You will need to place this executable on your path, e.g. by making the path absolute (dub will likely print a relative path) and creating a symlink `sudo ln -s <absolute path to dls> /usr/local/bin/dls`.
+Install the [D Language Server](https://github.com/d-language-server/dls/blob/v0.18.2/README.md) by running `dub fetch dls`, then `dub run dls:bootstrap`. The second command will print the location where dub installed the server. You will need to place this executable on your path, e.g. by making the path absolute (dub will likely print a relative path) and creating a symlink `sudo ln -s <absolute path to dls> /usr/local/bin/dls`.
