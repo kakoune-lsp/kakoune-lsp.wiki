@@ -88,6 +88,8 @@ args = ["path/to/php-language-server.php"]
 
 Where you change `path/to/php-language-server.php` to the path to the `php-language-server.php` file. 
 
+For ArchLinux: https://aur.archlinux.org/packages/php-language-server/
+
 ### Bash
 
 `npm i -g bash-language-server`
