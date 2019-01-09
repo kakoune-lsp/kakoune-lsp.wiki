@@ -5,15 +5,15 @@ plug "ul/kak-lsp" do %{
     cargo build --release --locked
     cargo install --force
 } config %{
-
-    set global lsp_diagnostic_line_error_sign '║'
-    set global lsp_diagnostic_line_warning_sign '┊'
+    set-option global lsp_diagnostic_line_error_sign '║'
+    set-option global lsp_diagnostic_line_warning_sign '┊'
 
     define-command ne -docstring 'go to next error/warning from lsp' %{ lsp-find-error --include-warnings }
     define-command pe -docstring 'go to previous error/warning from lsp' %{ lsp-find-error --previous --include-warnings }
     define-command ee -docstring 'go to current error/warning from lsp' %{ lsp-find-error --include-warnings; lsp-find-error --previous --include-warnings }
 
     define-command lsp-restart -docstring 'restart lsp server' %{ lsp-stop; lsp-start }
+
     hook global WinSetOption filetype=(c|cpp|rust) %{
         set-option window lsp_auto_highlight_references true
         set-option window lsp_hover_anchor false
@@ -22,7 +22,7 @@ plug "ul/kak-lsp" do %{
     }
 
     hook global WinSetOption filetype=(rust) %{
-        set window lsp_server_configuration rust.clippy_preference="on"
+        set-option window lsp_server_configuration rust.clippy_preference="on"
     }
 
     hook global WinSetOption filetype=rust %{
@@ -35,4 +35,6 @@ plug "ul/kak-lsp" do %{
 
     hook global KakEnd .* lsp-exit
 }
+
+
 ```
