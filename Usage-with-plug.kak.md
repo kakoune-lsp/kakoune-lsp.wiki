@@ -19,7 +19,7 @@ plug "ul/kak-lsp" do %{
         set-option window lsp_hover_anchor false
         lsp-auto-hover-enable
         lsp-start
-        lsp-enable
+        lsp-enable-window
     }
 
     hook global WinSetOption filetype=(rust) %{
