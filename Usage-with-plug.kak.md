@@ -18,7 +18,6 @@ plug "ul/kak-lsp" do %{
         set-option window lsp_auto_highlight_references true
         set-option window lsp_hover_anchor false
         lsp-auto-hover-enable
-        lsp-start
         lsp-enable-window
     }
 
