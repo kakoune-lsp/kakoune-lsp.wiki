@@ -70,7 +70,25 @@ See https://github.com/haskell/haskell-ide-engine#installation
 
 ### Go
 
-`go get -u github.com/sourcegraph/go-langserver`
+By default `kak-lsp` uses `bingo` language server, which supports Go modules.
+
+See https://github.com/saibing/bingo#install for installation instructions.
+
+If you prefer using `go-langserver`, install it with
+
+```
+go get -u github.com/sourcegraph/go-langserver
+```
+
+and then use the following config in your `kak-lsp.toml`:
+
+```toml
+[language.go]
+filetypes = ["go"]
+roots = ["Gopkg.toml", "go.mod", ".git", ".hg"]
+command = "go-langserver"
+args = ["-mode", "stdio", "-gocodecompletion"]
+```
 
 ### PHP
 
