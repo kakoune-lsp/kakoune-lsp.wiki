@@ -3,7 +3,7 @@ This is a more extended example of kak-lsp usage with plug.kak, courtesy of @dpc
 ```
 plug "ul/kak-lsp" do %{
     cargo build --release --locked
-    cargo install --force
+    cargo install --force --path . # `--path .' is needed by recent versions of cargo
 } config %{
     set-option global lsp_diagnostic_line_error_sign '║'
     set-option global lsp_diagnostic_line_warning_sign '┊'
