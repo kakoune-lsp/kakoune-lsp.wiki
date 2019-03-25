@@ -4,7 +4,7 @@ the filesystem root checking at each directory if we have a match for a marker.
 We stop at the first marker. This works well for build systems with a single root
 file but not that well for systems that may scatter their build files all over the project
 directory (in some extreme cases in _every_ folder c.f.
-[tup](http://gittup.org).)
+[tup](http://gittup.org)).
 
 There is an additional way to specify project root using environment variables. For maximum
 flexibility the following scheme is used: on new buffer detect filetype, and
