@@ -92,6 +92,12 @@ args = ["-mode", "stdio", "-gocodecompletion"]
 
 ### PHP
 
+```
+npm i -g intelephense
+```
+
+Alternatively:
+
 See https://github.com/felixfbecker/php-language-server#installation
 
 Then in `kak-lsp.toml` add
