@@ -52,6 +52,20 @@ command = "typescript-language-server"
 args = ["--stdio"]
 ```
 
+or alternatively Sourcegraphs implementation: 
+```
+npm install -g typescript
+npm install -g javascript-typescript-langserver
+
+```
+
+```toml
+[language.typescript]
+filetypes = ["typescript"]
+roots = ["package.json", "tsconfig.json"]
+command = "javascript-typescript-stdio"
+```
+
 ### HTML, CSS, JSON
 
 `npm install -g vscode-{html,css,json}-languageserver-bin`
