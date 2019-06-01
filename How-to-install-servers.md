@@ -25,7 +25,7 @@ and refer https://github.com/MaskRay/ccls/wiki/Getting-started for installing an
 
 ### JavaScript + Flow
 
-`npm install -g flow-language-server`
+`npm install -g flow-bin`
 
 or use Flow's built-in LSP server by changing `kak-lsp.toml`:
 
