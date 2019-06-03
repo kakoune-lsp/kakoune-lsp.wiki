@@ -170,3 +170,18 @@ See https://github.com/natebosch/dart_language_server#installing
 
 ### D
 Install the [D Language Server](https://github.com/d-language-server/dls/blob/v0.18.2/README.md) by running `dub fetch dls`, then `dub run dls:bootstrap`. The second command will print the location where dub installed the server. You will need to place this executable on your path, e.g. by making the path absolute (dub will likely print a relative path) and creating a symlink `sudo ln -s <absolute path to dls> /usr/local/bin/dls`.
+
+### Nim
+
+- Language: [Nim](https://nim-lang.org)
+- Server: [nimlsp](https://github.com/PMunch/nimlsp)
+
+`nimble install nimlsp`
+
+```toml
+[language.nim]
+filetypes = ["nim"]
+roots = ["*.nimble", ".git"]
+command = "nimlsp"
+args = ["path/to/nim/installation"] # optional (if installed from nimble or path wasn't provided at compiletime)
+```
