@@ -185,3 +185,29 @@ roots = ["*.nimble", ".git"]
 command = "nimlsp"
 args = ["path/to/nim/installation"] # optional (if installed from nimble or path wasn't provided at compiletime)
 ```
+
+### Elm
+
+You may be able to install the [elm-language-server](https://github.com/elm-tooling/elm-language-server) with npm:
+
+`npm install -g elm-language-server'
+
+If this doesn't work, or to install the latest version of the elm-language-server, clone the repo and compile it:
+
+```
+git clone git@github.com:elm-tooling/elm-language-server.git
+cd elm-language-server
+npm install
+npm run compile
+npm link
+```
+
+Then, you should be able to run the language server with the following command:
+
+`elm-language-server --stdio`
+
+Installation of [elm-test](https://github.com/elm-explorations/test) and [elm-format](https://github.com/avh4/elm-format) is normally done with npm:
+```
+npm install -g elm-test
+npm install -g elm-format
+```
