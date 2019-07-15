@@ -57,16 +57,6 @@ and refer https://github.com/MaskRay/ccls/wiki/Getting-started for installing an
 
 `npm install -g flow-bin`
 
-or use Flow's built-in LSP server by changing `kak-lsp.toml`:
-
-```toml
-[language.javascript]
-filetypes = ["javascript"]
-roots = ["package.json"]
-command = "flow"
-args = ["lsp"]
-```
-
 ### Typescript
 
 ```
