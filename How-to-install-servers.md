@@ -102,6 +102,12 @@ See https://github.com/haskell/haskell-ide-engine#installation
 
 `pip install 'python-language-server[all]'`
 
+python-language-server does not currently use initialization options [python-language-server#403](https://github.com/palantir/python-language-server/issues/403), so you can not configure it via `kak-lsp.toml`. Instead, use the `lsp_server_configuration` option in your `kakrc`:
+
+```
+set-option global lsp_server_configuration pyls.configurationSources=["flake8"]
+```
+
 ### Go
 
 By default `kak-lsp` uses `bingo` language server, which supports Go modules.
