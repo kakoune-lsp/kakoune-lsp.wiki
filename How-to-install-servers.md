@@ -130,15 +130,27 @@ command = "go-langserver"
 args = ["-mode", "stdio", "-gocodecompletion"]
 ```
 
-### PHP
+### PHP (Intelephense)
+
+Install the server component globally using `npm`:
 
 ```
 npm i -g intelephense
 ```
 
-Alternatively:
+Then in `kak-lsp.toml` add the following, where `<path-to-intelephense>` is the output of `which intelephense`:
 
-See https://github.com/felixfbecker/php-language-server#installation
+```toml
+[language.php]
+filetypes = ["php"]
+roots = ["composer.json"]
+command = "node"
+args = ["<path-to-intelephense>"]
+```
+
+### PHP (PHP Language Server)
+
+Install globally according to the [installation instructions](https://github.com/felixfbecker/php-language-server#installation). For ArchLinux you may install through the AUR: https://aur.archlinux.org/packages/php-language-server/
 
 Then in `kak-lsp.toml` add
 
@@ -150,9 +162,21 @@ command = "php"
 args = ["path/to/php-language-server.php"]
 ```
 
-Where you change `path/to/php-language-server.php` to the path to the `php-language-server.php` file. 
+Where you change `path/to/php-language-server.php` to the path to the `php-language-server.php` file. You can use `composer g show felixfbecker/language-server` to get the path to the global installation, then append `bin/php-language-server.php` to get the path.
 
-For ArchLinux: https://aur.archlinux.org/packages/php-language-server/
+### PHP (Psalm)
+
+Install it to your project according to the [installation instructions](https://psalm.dev/docs/running_psalm/installation/). Once installed, you can configure your `kak-lsp.toml` as follows:
+
+```toml
+[language.php]
+filetypes = ["php"]
+roots     = ["composer.json"]
+command   = "php"
+args      = ["vendor/bin/psalm-language-server"]
+```
+
+Despite not being an absolute path, this will still work as the context of execution of the `php` command is where your `composer.json` file is.
 
 ### Bash
 
