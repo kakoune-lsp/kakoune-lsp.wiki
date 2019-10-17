@@ -59,6 +59,7 @@ and refer https://github.com/MaskRay/ccls/wiki/Getting-started for installing an
 
 ### Typescript
 
+with https://github.com/theia-ide/typescript-language-server
 ```
 npm install -g typescript
 npm install -g typescript-language-server
@@ -72,7 +73,7 @@ command = "typescript-language-server"
 args = ["--stdio"]
 ```
 
-or alternatively Sourcegraphs implementation: 
+or alternatively Sourcegraphs implementation https://github.com/sourcegraph/javascript-typescript-langserver :
 ```
 npm install -g typescript
 npm install -g javascript-typescript-langserver
