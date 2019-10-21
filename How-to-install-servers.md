@@ -111,9 +111,9 @@ set-option global lsp_server_configuration pyls.configurationSources=["flake8"]
 
 ### Go
 
-By default `kak-lsp` uses `bingo` language server, which supports Go modules.
+By default `kak-lsp` uses `gopls` language server.
 
-See https://github.com/saibing/bingo#install for installation instructions.
+See https://github.com/golang/tools/blob/master/gopls/doc/user.md#installation for installation instructions.
 
 If you prefer using `go-langserver`, install it with
 
