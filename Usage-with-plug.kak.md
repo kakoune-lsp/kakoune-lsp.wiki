@@ -3,26 +3,34 @@ This is a more extended example of kak-lsp usage with plug.kak, courtesy of @dpc
 ```
 plug "ul/kak-lsp" do %{
     cargo build --release --locked
-    cargo install --force --path . # `--path .' is needed by recent versions of cargo
+    cargo install --force --path .
 } config %{
-    set-option global lsp_diagnostic_line_error_sign '║'
-    set-option global lsp_diagnostic_line_warning_sign '┊'
+
+    # uncomment to enable debugging
+    # eval %sh{echo ${kak_opt_lsp_cmd} >> /tmp/kak-lsp.log}
+    # set global lsp_cmd "kak-lsp -s %val{session} -vvv --log /tmp/kak-lsp.log"
+
+    # initial request that will configure everything
+    eval %sh{${kak_opt_lsp_cmd} --kakoune -s $kak_session}
+
+    set global lsp_diagnostic_line_error_sign '║'
+    set global lsp_diagnostic_line_warning_sign '┊'
 
     define-command ne -docstring 'go to next error/warning from lsp' %{ lsp-find-error --include-warnings }
     define-command pe -docstring 'go to previous error/warning from lsp' %{ lsp-find-error --previous --include-warnings }
     define-command ee -docstring 'go to current error/warning from lsp' %{ lsp-find-error --include-warnings; lsp-find-error --previous --include-warnings }
 
     define-command lsp-restart -docstring 'restart lsp server' %{ lsp-stop; lsp-start }
-
-    hook global WinSetOption filetype=(c|cpp|rust) %{
+    hook global WinSetOption filetype=(c|cpp|cc|rust|javascript|typescript) %{
         set-option window lsp_auto_highlight_references true
         set-option window lsp_hover_anchor false
         lsp-auto-hover-enable
+        echo -debug "Enabling LSP for filtetype %opt{filetype}"
         lsp-enable-window
     }
 
     hook global WinSetOption filetype=(rust) %{
-        set-option window lsp_server_configuration rust.clippy_preference="on"
+        set window lsp_server_configuration rust.clippy_preference="on"
     }
 
     hook global WinSetOption filetype=rust %{
@@ -35,6 +43,4 @@ plug "ul/kak-lsp" do %{
 
     hook global KakEnd .* lsp-exit
 }
-
-
 ```
