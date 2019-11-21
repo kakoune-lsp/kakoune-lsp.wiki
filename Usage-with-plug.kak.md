@@ -10,8 +10,8 @@ plug "ul/kak-lsp" do %{
     # eval %sh{echo ${kak_opt_lsp_cmd} >> /tmp/kak-lsp.log}
     # set global lsp_cmd "kak-lsp -s %val{session} -vvv --log /tmp/kak-lsp.log"
 
-    # initial request that will configure everything
-    eval %sh{${kak_opt_lsp_cmd} --kakoune -s $kak_session}
+    # this is not necessary; the `lsp-enable-window` will take care of it
+    # eval %sh{${kak_opt_lsp_cmd} --kakoune -s $kak_session}
 
     set global lsp_diagnostic_line_error_sign '║'
     set global lsp_diagnostic_line_warning_sign '┊'
