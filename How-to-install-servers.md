@@ -232,3 +232,10 @@ Installation of [elm-test](https://github.com/elm-explorations/test) and [elm-fo
 npm install -g elm-test
 npm install -g elm-format
 ```
+
+### LaTeX
+
+- Langugae: [LaTeX](https://www.latex-project.org)
+- Server: [texlab](https://github.com/latex-lsp/texlab)
+
+Install [texlab](https://repology.org/project/texlab/versions) from your distribution’s repo. If not available, follow [texlab’s installation instructions](https://texlab.netlify.com/docs#installation). 
