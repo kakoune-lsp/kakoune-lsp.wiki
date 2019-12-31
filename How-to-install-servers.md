@@ -99,6 +99,34 @@ command = "javascript-typescript-stdio"
 
 See https://github.com/haskell/haskell-ide-engine#installation
 
+### Ruby
+
+- Language: [Ruby]
+- Server: [Solargraph]
+- Commit: [#272]
+
+#### Installation
+
+``` sh
+gem install solargraph
+```
+
+#### Configuration
+
+`~/.config/kak-lsp/kak-lsp.toml`
+
+``` toml
+[language.ruby]
+filetypes = ["ruby"]
+roots = ["Gemfile"]
+command = "solargraph"
+args = ["stdio"]
+```
+
+[Ruby]: https://ruby-lang.org
+[Solargraph]: https://solargraph.org
+[#272]: https://github.com/ul/kak-lsp/pull/272
+
 ### Python
 
 `pip install 'python-language-server[all]'`
