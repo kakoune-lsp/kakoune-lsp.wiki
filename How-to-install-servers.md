@@ -53,6 +53,17 @@ and refer https://github.com/MaskRay/ccls/wiki/Getting-started for installing an
 
 `kak-lsp`supports nearly all ccls lsp extensions, including semantic highlighting, navigations, and special cross references. See the `ccls-{navigate,vars,inheritance,member,call}` kak functions for a reference. They are also described in the ccls wiki.
 
+To use the Clang-Projects language-server [clangd](https://clang.llvm.org/extra/clangd/index.html), change the `language.c_cpp` section to:
+
+```toml
+[language.c_cpp]
+filetypes = ["c", "cpp"]
+roots = ["compile_commands.json", ".clangd"]
+command = "clangd"
+```
+
+Configuration documentation for clangd is at https://clang.llvm.org/extra/clangd/Configuration.html.
+
 ### JavaScript + Flow
 
 `npm install -g flow-bin`
