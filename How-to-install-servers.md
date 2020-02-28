@@ -36,7 +36,7 @@ command = "scry"
 
 ### C, C++
 
-See https://github.com/cquery-project/cquery/wiki/Getting-started
+See https://github.com/cquery-project/cquery/wiki
 
 `kak-lsp` supports semantic highlighting using cquery.
 
