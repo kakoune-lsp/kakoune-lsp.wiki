@@ -106,6 +106,8 @@ command = "javascript-typescript-stdio"
 
 `npm install -g ocaml-language-server`
 
+`opam install merlin ocp-indent`
+
 ### Haskell
 
 See https://github.com/haskell/haskell-ide-engine#installation
