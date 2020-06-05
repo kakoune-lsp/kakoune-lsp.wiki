@@ -103,6 +103,13 @@ command = "javascript-typescript-stdio"
 
 `npm install -g vscode-{html,css,json}-languageserver-bin`
 
+- https://github.com/vscode-langservers/vscode-html-languageserver
+- https://github.com/vscode-langservers/vscode-html-languageserver-bin/
+- https://github.com/vscode-langservers/vscode-css-languageserver
+- https://github.com/vscode-langservers/vscode-css-languageserver-bin/
+- https://github.com/vscode-langservers/vscode-json-languageserver
+- https://github.com/vscode-langservers/vscode-json-languageserver-bin/
+
 ### OCaml, ReasonML
 
 `npm install -g ocaml-language-server`
