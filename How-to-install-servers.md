@@ -103,12 +103,25 @@ command = "javascript-typescript-stdio"
 
 `npm install -g vscode-{html,css,json}-languageserver-bin`
 
-- https://github.com/vscode-langservers/vscode-html-languageserver
-- https://github.com/vscode-langservers/vscode-html-languageserver-bin/
-- https://github.com/vscode-langservers/vscode-css-languageserver
-- https://github.com/vscode-langservers/vscode-css-languageserver-bin/
-- https://github.com/vscode-langservers/vscode-json-languageserver
-- https://github.com/vscode-langservers/vscode-json-languageserver-bin/
+The code is extracted from vscode itself and modules have the following dependencies hierarchy: `bin` → `server` → `service`
+
+#### HTML
+
+- https://github.com/vscode-langservers/vscode-html-languageserver-bin
+  - https://github.com/vscode-langservers/vscode-html-languageserver
+    - https://github.com/microsoft/vscode-html-languageservice
+
+#### CSS
+
+- https://github.com/vscode-langservers/vscode-css-languageserver-bin
+  - https://github.com/vscode-langservers/vscode-css-languageserver
+    - https://github.com/microsoft/vscode-css-languageservice
+
+#### JSON
+
+- https://github.com/vscode-langservers/vscode-json-languageserver-bin
+  - https://github.com/vscode-langservers/vscode-json-languageserver
+    - https://github.com/microsoft/vscode-json-languageservice
 
 ### OCaml, ReasonML
 
