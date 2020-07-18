@@ -47,6 +47,8 @@ If you prefer [ccls](https://github.com/MaskRay/ccls), change `language.c_cpp` s
 filetypes = ["c", "cpp"]
 roots = ["compile_commands.json", ".ccls", ".git"]
 command = "ccls"
+# Disable additional information in autocompletion menus that Kakoune inserts into the buffer until https://github.com/ul/kak-lsp/issues/40 gets fixed
+args = ["--init={\"completion\":{\"detailedLabel\":false}}"]
 ```
 
 and refer https://github.com/MaskRay/ccls/wiki for installing and configuring ccls itself.
