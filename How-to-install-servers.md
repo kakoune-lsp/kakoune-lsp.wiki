@@ -66,6 +66,17 @@ command = "clangd"
 
 Configuration documentation for clangd is at https://clang.llvm.org/extra/clangd/Configuration.html.
 
+### JavaScript
+
+Via SourceGraph, see: https://github.com/sourcegraph/javascript-typescript-langserver
+
+```toml
+[language.javascript]
+filetypes = ["javascript"]
+roots = ["package.json"]
+command = "language-server-stdio"
+```
+
 ### JavaScript + Flow
 
 `npm install -g flow-bin`
