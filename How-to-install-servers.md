@@ -310,7 +310,16 @@ npm install -g elm-format
 
 ### LaTeX
 
-- Langugae: [LaTeX](https://www.latex-project.org)
+- Language: [LaTeX](https://www.latex-project.org)
 - Server: [texlab](https://github.com/latex-lsp/texlab)
 
 Install [texlab](https://repology.org/project/texlab/versions) from your distribution’s repo. If not available, follow [texlab’s installation instructions](https://texlab.netlify.com/docs#installation). 
+
+### YAML
+
+- Language: [YAML](https://yaml.org/)
+- Server: [yaml-language-server](https://github.com/redhat-developer/yaml-language-server)
+
+```
+npm install -g yaml-language-server
+```
