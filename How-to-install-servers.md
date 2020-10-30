@@ -323,3 +323,22 @@ Install [texlab](https://repology.org/project/texlab/versions) from your distrib
 ```
 npm install -g yaml-language-server
 ```
+
+### Svelte
+
+- Language: [Svelte](https://svelte.dev/)
+- Server: [svelte-language-server](https://github.com/sveltejs/language-tools/tree/master/packages/language-server)
+
+```
+npm install -g svelte-language-server
+```
+
+```toml
+[language.svelte]
+filetypes = ["svelte"]
+roots = ["package.json"]
+command = "svelteserver"
+args = ["--stdio"]
+```
+
+Then make sure that you have [svelte support](https://github.com/mawww/kakoune/pull/3859) in kakoune or set the `filetypes = ["html"]`
