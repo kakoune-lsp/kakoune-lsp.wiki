@@ -344,3 +344,7 @@ args = ["--stdio"]
 ```
 
 Then make sure that you have [svelte support](https://github.com/mawww/kakoune/pull/3859) in kakoune or set the `filetypes = ["html"]`
+
+## Zig
+
+Server: [zls](https://github.com/zigtools/zls), see also https://github.com/zigtools/zls/wiki/Installing-for-Kakoune
