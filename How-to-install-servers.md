@@ -83,7 +83,6 @@ roots = ["package.json"]
 command = "typescript-language-server"
 args = ["--stdio"]
 ```
-Note: [Theia is actively looking for new maintainers on this project](https://github.com/theia-ide/typescript-language-server/issues/141).
 
 or alternatively Sourcegraphs implementation https://github.com/sourcegraph/javascript-typescript-langserver :
 ```
