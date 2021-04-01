@@ -124,7 +124,7 @@ The code is extracted from vscode itself and modules have the following dependen
 
 ### OCaml, ReasonML
 
-`npm install -g ocaml-language-server`
+- https://github.com/ocaml/ocaml-lsp
 
 `opam install merlin ocp-indent`
 
