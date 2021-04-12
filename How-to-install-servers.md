@@ -98,6 +98,17 @@ roots = ["package.json", "tsconfig.json"]
 command = "javascript-typescript-stdio"
 ```
 
+### Deno
+Deno has official support for the LSP (from version 1.6.0). Just make sure `deno` command is available in `PATH`.
+```toml
+[language.deno]
+filetypes = ["typescript", "javascript"]
+roots = [".git"]
+command = "deno"
+args = ["lsp"]
+```
+[Source](https://deno.land/manual/getting_started/setup_your_environment#example-for-kakoune)
+
 ### HTML, CSS, JSON
 
 `npm install -g vscode-{html,css,json}-languageserver-bin`
