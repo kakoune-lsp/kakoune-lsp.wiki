@@ -106,6 +106,10 @@ filetypes = ["typescript", "javascript"]
 roots = [".git"]
 command = "deno"
 args = ["lsp"]
+
+[language.deno.initialization_options]
+enable = true
+lint = true
 ```
 [Source](https://deno.land/manual/getting_started/setup_your_environment#example-for-kakoune)
 
