@@ -1,7 +1,7 @@
 This is a more extended example of kak-lsp usage with plug.kak, courtesy of @dpc
 
 ```
-plug "ul/kak-lsp" do %{
+plug "kak-lsp/kak-lsp" do %{
     cargo build --release --locked
     cargo install --force --path .
 } config %{
