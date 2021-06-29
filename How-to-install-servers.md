@@ -145,7 +145,7 @@ The code is extracted from vscode itself and modules have the following dependen
 
 ### Haskell
 
-language server: https://github.com/haskell/haskell-language-server#using-haskell-language-server-with-kakoune
+language server: https://github.com/haskell/haskell-language-server#kakoune
 
 ide engine: (deprecated) https://github.com/haskell/haskell-ide-engine#installation
 
