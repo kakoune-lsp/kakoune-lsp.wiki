@@ -4,6 +4,13 @@ This is a short reference for installation of language servers listed in default
 
 `rustup component add rls rust-analysis rust-src`
 
+``` toml
+[language.rust]
+filetypes = ["rust"]
+roots = ["Cargo.toml"]
+command = "rls"
+```
+
 ### Crystal
 
 - Language: [Crystal]
