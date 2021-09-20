@@ -108,13 +108,12 @@ command = "javascript-typescript-stdio"
 ### Deno
 Deno has official support for the LSP (from version 1.6.0). Just make sure `deno` command is available in `PATH`.
 ```toml
-[language.deno]
-filetypes = ["typescript", "javascript"]
+[language.typescript]
+filetypes = ["typescript"]
 roots = [".git"]
 command = "deno"
 args = ["lsp"]
-
-[language.deno.initialization_options]
+[language.typescript.settings.deno]
 enable = true
 lint = true
 ```
@@ -188,11 +187,16 @@ args = ["stdio"]
 
 `pip install 'python-language-server[all]'`
 
-python-language-server does not currently use initialization options [python-language-server#403](https://github.com/palantir/python-language-server/issues/403), so you can not configure it via `kak-lsp.toml`. Instead, use the `lsp_server_configuration` option in your `kakrc`:
+python-language-server does not currently use initialization options [python-language-server#403](https://github.com/palantir/python-language-server/issues/403), so you can not configure it via `kak-lsp.toml`. Instead, set the `lsp_config` option in your `kakrc` to send `workspace/didChangeConfiguration`
 
+```kak
+set-option global lsp_config %{
+    [language.python.settings._]
+    "pyls.configurationSources" = ["flake8"]
+}
 ```
-set-option global lsp_server_configuration pyls.configurationSources=["flake8"]
-```
+
+This requires `settings_section = "_"` in `kak-lsp.toml`.
 
 ### Go
 
