@@ -16,8 +16,6 @@ And then put `%opt{modeline_progress}` in your `modelinefmt` to see what languag
 _Example:_ if you just wanted to add progress to the existing `modelinefmt` then you could additionally add the following to your `kakrc`:
 
 ```kak
-set-option global modelinefmt %sh{
-   echo "%opt{modeline_progress} ${kak_opt_modelinefmt}"
-}
+set global modelinefmt "%%opt{modeline_progress} %opt{modelinefmt}"
 ```
 
