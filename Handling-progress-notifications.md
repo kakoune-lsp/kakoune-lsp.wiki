@@ -1,11 +1,13 @@
-To handle progress notifications (`window/progress` extension of LSP) override the `lsp-handle-progress` command. For example:
+To handle progress notifications, override the `lsp-handle-progress` command. For example:
 
 ```
 declare-option -hidden str modeline_progress ""
-define-command -hidden -params 4 -override lsp-handle-progress %{
-  set global modeline_progress %sh{
-    echo $1${2:+": $2"}${3:+" $3%"}${4:+" ✓"}
-  }
+define-command -hidden -params 6 -override lsp-handle-progress %{
+    set global modeline_progress %sh{
+        if ! "$6"; then
+            echo "$2${5:+" ($5%)"}${4:+": $4"}"
+        fi
+    }
 }
 ```
 
