@@ -372,3 +372,14 @@ roots = [".import"]
 command = "nc"
 args = ["localhost", "6008"]
 ```
+
+### Dhall
+
+Server: [dhall-lsp-server](https://github.com/dhall-lang/dhall-haskell/tree/master/dhall-lsp-server#installation)
+
+```toml
+[language.dhall]
+filetypes = ["dhall"]
+roots = []
+command = "dhall-lsp-server"
+```
