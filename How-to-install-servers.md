@@ -147,7 +147,7 @@ The code is extracted from vscode itself and modules have the following dependen
 
 - https://github.com/ocaml/ocaml-lsp
 
-`opam install merlin ocp-indent`
+`opam install ocaml-lsp-server`
 
 ### Haskell
 
