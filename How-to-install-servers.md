@@ -204,6 +204,15 @@ By default `kak-lsp` uses `gopls` language server.
 
 See https://github.com/golang/tools/blob/master/gopls/doc/user.md#installation for installation instructions.
 
+If you want to use `gopls` for formatting on save, including adding/removing imports, use this (vscode-go does the same):
+
+```kak
+hook global BufWritePre .*[.]go %{
+    try %{ lsp-code-action-sync '^Organize Imports$' }
+    lsp-formatting-sync
+}
+```
+
 If you prefer using `go-langserver`, install it with
 
 ```
