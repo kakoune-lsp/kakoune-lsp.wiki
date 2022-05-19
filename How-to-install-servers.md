@@ -41,6 +41,20 @@ command = "scry"
 [Scry]: https://github.com/crystal-lang-tools/scry
 [#205]: https://github.com/ul/kak-lsp/pull/205
 
+
+### Clojure
+
+To install, follow https://clojure-lsp.io/installation/, then add it to `~/.config/kak-lsp/kak-lsp.toml`.
+
+``` toml
+[language.clojure]
+filetypes = ["clojure"]
+roots = ["project.clj", "deps.edn", ".lsp/config.edn", ".git/"]
+command = "clojure-lsp"
+args = []
+```
+
+
 ### C, C++
 
 See https://clangd.llvm.org/.
