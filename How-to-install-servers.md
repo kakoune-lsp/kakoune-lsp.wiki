@@ -51,7 +51,6 @@ To install, follow https://clojure-lsp.io/installation/, then add it to `~/.conf
 filetypes = ["clojure"]
 roots = ["project.clj", "deps.edn", ".lsp/config.edn", ".git/"]
 command = "clojure-lsp"
-args = []
 ```
 
 
