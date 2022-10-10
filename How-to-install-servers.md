@@ -198,18 +198,41 @@ args = ["stdio"]
 
 ### Python
 
-`pip install 'python-language-server[all]'`
+- Language: [Python]
+- Server: [python-lsp-server]
 
-python-language-server does not currently use initialization options [python-language-server#403](https://github.com/palantir/python-language-server/issues/403), so you can not configure it via `kak-lsp.toml`. Instead, set the `lsp_config` option in your `kakrc` to send `workspace/didChangeConfiguration`
+#### Installation
 
-```kak
-set-option global lsp_config %{
-    [language.python.settings._]
-    "pyls.configurationSources" = ["flake8"]
-}
+``` sh
+pip install 'python-lsp-server[all]'
 ```
 
-This requires `settings_section = "_"` in `kak-lsp.toml`.
+Recommended way to install is using `virtualenv`, available by default in `python3`.
+
+``` sh
+python -m venv /path/to/virtualenv # use a real path in file system
+# activate virtualenv for bash or zsh (for fish use activate.fish)
+source /path/to/virtualenv/bin/activate # use a real path in file system
+pip install 'python-lsp-server[all]'
+```
+Usually, `virtualenv` directories are stored under `~/.local/share/virtualenvs`.
+#### Configuration
+
+If installation is done within `virtualenv`, add it to your `SHELL` env variable - `$PATH`.
+
+Edit `~/.config/kak-lsp/kak-lsp.toml` to add following configuration,
+
+```toml
+[language.python]
+filetypes = ["python"]
+roots = ["requirements.txt", "setup.py", ".git", ".hg"]
+command = "pylsp"
+offset_encoding = "utf-8"
+```
+
+[Python]: https://python.org
+[python-lsp-server]: https://github.com/python-lsp/python-lsp-server
+
 
 ### Go
 
