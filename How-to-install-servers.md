@@ -4,43 +4,9 @@ This is a short reference for installation of language servers listed in default
 
 `rustup component add rls rust-analysis rust-src`
 
-``` toml
-[language.rust]
-filetypes = ["rust"]
-roots = ["Cargo.toml"]
-command = "rls"
-```
+### [Crystal](https://crystal-lang.org)
 
-### Crystal
-
-- Language: [Crystal]
-- Server: [Scry]
-- Commit: [#205]
-
-#### Installation
-
-``` sh
-git clone https://github.com/crystal-lang-tools/scry
-cd scry
-shards build
-ln -s $PWD/bin/scry ~/.local/bin
-```
-
-#### Configuration
-
-`~/.config/kak-lsp/kak-lsp.toml`
-
-``` toml
-[language.crystal]
-filetypes = ["crystal"]
-roots = ["shard.yml"]
-command = "scry"
-```
-
-[Crystal]: https://crystal-lang.org
-[Scry]: https://github.com/crystal-lang-tools/scry
-[#205]: https://github.com/ul/kak-lsp/pull/205
-
+[crystalline](https://github.com/elbywan/crystalline)
 
 ### Clojure
 
@@ -52,7 +18,6 @@ filetypes = ["clojure"]
 roots = ["project.clj", "deps.edn", ".lsp/config.edn", ".git/"]
 command = "clojure-lsp"
 ```
-
 
 ### C, C++
 
