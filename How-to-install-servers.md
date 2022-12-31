@@ -40,14 +40,18 @@ and refer https://github.com/MaskRay/ccls/wiki for installing and configuring cc
 
 ### JavaScript
 
-Via SourceGraph, see: https://github.com/sourcegraph/javascript-typescript-langserver
+Refer to the [TypeScript section](https://github.com/kak-lsp/kak-lsp/wiki/How-to-install-servers#typescript).
 
-```toml
-[language.javascript]
-filetypes = ["javascript"]
-roots = ["package.json"]
-command = "language-server-stdio"
-```
+_**Outdated**_
+
+_Via SourceGraph, see: https://github.com/sourcegraph/javascript-typescript-langserver_
+
+_```toml_
+_[language.javascript]_
+_filetypes = ["javascript"]_
+_roots = ["package.json"]_
+_command = "language-server-stdio"_
+_```_
 
 ### JavaScript + Flow
 
