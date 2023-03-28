@@ -140,8 +140,10 @@ ide engine: (deprecated) https://github.com/haskell/haskell-ide-engine#installat
 ### Ruby
 
 - Language: [Ruby]
-- Server: [Solargraph]
+- Server: [Solargraph] or [Ruby LSP]
 - Commit: [#272]
+
+By default `kak-lsp` uses `solargraph` language server.
 
 #### Installation
 
@@ -161,7 +163,24 @@ command = "solargraph"
 args = ["stdio"]
 ```
 
+If you prefer using `ruby-lsp`, install it with:
+
+```sh
+gem install ruby-lsp
+```
+
+and then use the following config in your `kak-lsp.toml`:
+
+``` toml
+[language.ruby]
+filetypes = ["ruby"]
+roots = ["Gemfile"]
+command = "ruby-lsp"
+args = ["stdio"]
+```
+
 [Ruby]: https://ruby-lang.org
+[Ruby LSP]: https://github.com/Shopify/ruby-lsp
 [Solargraph]: https://solargraph.org
 [#272]: https://github.com/ul/kak-lsp/pull/272
 
