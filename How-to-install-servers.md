@@ -2,7 +2,7 @@ This is a short reference for installation of language servers listed in default
 
 ### Rust
 
-`rustup component add rls rust-analysis rust-src`
+`rustup component add rust-analyzer rust-src`
 
 ### [Crystal](https://crystal-lang.org)
 
