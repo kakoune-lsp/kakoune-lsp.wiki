@@ -162,6 +162,14 @@ roots = ["Gemfile"]
 command = "solargraph"
 args = ["stdio"]
 ```
+or alternatively, if solargraph needs to run in https://bundler.io/[bundler]:
+``` toml
+[language.ruby]
+filetypes = ["ruby"]
+roots = ["Gemfile"]
+command = "bundle"
+args = ["exec", "solargraph", "stdio"]
+```
 
 If you prefer using `ruby-lsp`, install it with:
 
