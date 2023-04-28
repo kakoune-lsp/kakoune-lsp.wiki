@@ -162,7 +162,7 @@ roots = ["Gemfile"]
 command = "solargraph"
 args = ["stdio"]
 ```
-or alternatively, if solargraph needs to run in https://bundler.io/[bundler]:
+or alternatively, if solargraph needs to run in [bundler](https://bundler.io/):
 ``` toml
 [language.ruby]
 filetypes = ["ruby"]
