@@ -234,7 +234,7 @@ offset_encoding = "utf-8"
 
 By default `kak-lsp` uses `gopls` language server.
 
-See https://github.com/golang/tools/blob/master/gopls/doc/user.md#installation for installation instructions.
+See https://github.com/golang/tools/tree/master/gopls#installation for installation instructions.
 
 If you want to use `gopls` for formatting on save, including adding/removing imports, use this (vscode-go does the same):
 
