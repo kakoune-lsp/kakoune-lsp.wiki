@@ -42,17 +42,6 @@ and refer https://github.com/MaskRay/ccls/wiki for installing and configuring cc
 
 Refer to the [TypeScript section](https://github.com/kak-lsp/kak-lsp/wiki/How-to-install-servers#typescript).
 
-_**Outdated**_
-
-_Via SourceGraph, see: https://github.com/sourcegraph/javascript-typescript-langserver_
-
-_```toml_
-_[language.javascript]_
-_filetypes = ["javascript"]_
-_roots = ["package.json"]_
-_command = "language-server-stdio"_
-_```_
-
 ### JavaScript + Flow
 
 `npm install -g flow-bin`
@@ -71,20 +60,6 @@ filetypes = ["typescript"]
 roots = ["package.json"]
 command = "typescript-language-server"
 args = ["--stdio"]
-```
-
-or alternatively Sourcegraphs implementation https://github.com/sourcegraph/javascript-typescript-langserver :
-```
-npm install -g typescript
-npm install -g javascript-typescript-langserver
-
-```
-
-```toml
-[language.typescript]
-filetypes = ["typescript"]
-roots = ["package.json", "tsconfig.json"]
-command = "javascript-typescript-stdio"
 ```
 
 ### Deno
