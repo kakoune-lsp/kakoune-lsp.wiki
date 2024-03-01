@@ -48,7 +48,7 @@ Refer to the [TypeScript section](https://github.com/kak-lsp/kak-lsp/wiki/How-to
 
 ### Typescript
 
-with https://github.com/theia-ide/typescript-language-server
+with https://github.com/typescript-language-server/typescript-language-server
 ```
 npm install -g typescript
 npm install -g typescript-language-server
