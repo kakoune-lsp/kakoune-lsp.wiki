@@ -10,28 +10,21 @@ This is a short reference for installation of language servers listed in default
 
 ### Clojure
 
-To install, follow https://clojure-lsp.io/installation/, then add it to `~/.config/kak-lsp/kak-lsp.toml`.
-
-``` toml
-[language.clojure]
-filetypes = ["clojure"]
-roots = ["project.clj", "deps.edn", ".lsp/config.edn", ".git/"]
-command = "clojure-lsp"
-```
+To install, follow https://clojure-lsp.io/installation/
 
 ### C, C++
 
 See https://clangd.llvm.org/.
 
-If you prefer [ccls](https://github.com/MaskRay/ccls), change `language.c_cpp` section in `kak-lsp` to something like this:
+If you prefer [ccls](https://github.com/MaskRay/ccls), use a hook like this:
 
-```toml
-[language.c_cpp]
-filetypes = ["c", "cpp"]
-roots = ["compile_commands.json", ".ccls", ".git"]
-command = "ccls"
-# Disable additional information in autocompletion menus that Kakoune inserts into the buffer until https://github.com/ul/kak-lsp/issues/40 gets fixed
-args = ["--init={\"completion\":{\"detailedLabel\":false}}"]
+```kak
+hook global BufSetOption filetype=(?:c|cpp) %{
+    set-option buffer lsp_servers %{
+        [ccls]
+        root_globs = ["compile_commands.json", ".ccls", ".git", ".hg"]
+    }
+}
 ```
 
 and refer https://github.com/MaskRay/ccls/wiki for installing and configuring ccls itself.
@@ -54,27 +47,10 @@ npm install -g typescript
 npm install -g typescript-language-server
 ```
 
-```toml
-[language.typescript]
-filetypes = ["typescript"]
-roots = ["package.json"]
-command = "typescript-language-server"
-args = ["--stdio"]
-```
-
 ### Deno
 Deno has official support for the LSP (from version 1.6.0). Just make sure `deno` command is available in `PATH`.
-```toml
-[language.typescript]
-filetypes = ["typescript"]
-roots = [".git"]
-command = "deno"
-args = ["lsp"]
-[language.typescript.settings.deno]
-enable = true
-lint = true
-```
-[Source](https://deno.land/manual/getting_started/setup_your_environment#example-for-kakoune)
+
+To enable it, look for deno in https://github.com/kakoune-lsp/kakoune-lsp/blob/master/rc/servers.kak#L216-L224.
 
 ### HTML, CSS, JSON
 
@@ -126,47 +102,6 @@ By default `kak-lsp` uses `solargraph` language server.
 gem install solargraph
 ```
 
-#### Configuration
-
-`~/.config/kak-lsp/kak-lsp.toml`
-
-``` toml
-[language.ruby]
-filetypes = ["ruby"]
-roots = ["Gemfile"]
-command = "solargraph"
-args = ["stdio"]
-```
-or alternatively, if solargraph needs to run in [bundler](https://bundler.io/):
-``` toml
-[language.ruby]
-filetypes = ["ruby"]
-roots = ["Gemfile"]
-command = "bundle"
-args = ["exec", "solargraph", "stdio"]
-```
-
-If you prefer using `ruby-lsp`, install it with:
-
-```sh
-gem install ruby-lsp
-```
-
-and then use the following config in your `kak-lsp.toml`:
-
-``` toml
-[language.ruby]
-filetypes = ["ruby"]
-roots = ["Gemfile"]
-command = "ruby-lsp"
-args = ["stdio"]
-```
-
-[Ruby]: https://ruby-lang.org
-[Ruby LSP]: https://github.com/Shopify/ruby-lsp
-[Solargraph]: https://solargraph.org
-[#272]: https://github.com/ul/kak-lsp/pull/272
-
 ### Python
 
 - Language: [Python]
@@ -191,16 +126,6 @@ Usually, `virtualenv` directories are stored under `~/.local/share/virtualenvs`.
 
 If installation is done within `virtualenv`, add it to your `SHELL` env variable - `$PATH`.
 
-Edit `~/.config/kak-lsp/kak-lsp.toml` to add following configuration,
-
-```toml
-[language.python]
-filetypes = ["python"]
-roots = ["requirements.txt", "setup.py", ".git", ".hg"]
-command = "pylsp"
-offset_encoding = "utf-8"
-```
-
 [Python]: https://python.org
 [python-lsp-server]: https://github.com/python-lsp/python-lsp-server
 
@@ -220,22 +145,6 @@ hook global BufWritePre .*[.]go %{
 }
 ```
 
-If you prefer using `go-langserver`, install it with
-
-```
-go get -u github.com/sourcegraph/go-langserver
-```
-
-and then use the following config in your `kak-lsp.toml`:
-
-```toml
-[language.go]
-filetypes = ["go"]
-roots = ["Gopkg.toml", "go.mod", ".git", ".hg"]
-command = "go-langserver"
-args = ["-mode", "stdio", "-gocodecompletion"]
-```
-
 ### PHP (Intelephense)
 
 Install the server component globally using `npm`:
@@ -245,44 +154,6 @@ npm i -g intelephense
 ```
 
 Then in `kak-lsp.toml` add the following, where `<path-to-intelephense>` is the output of `which intelephense`:
-
-```toml
-[language.php]
-filetypes = ["php"]
-roots = ["composer.json"]
-command = "node"
-args = ["<path-to-intelephense>"]
-```
-
-### PHP (PHP Language Server)
-
-Install globally according to the [installation instructions](https://github.com/felixfbecker/php-language-server#installation). For ArchLinux you may install through the AUR: https://aur.archlinux.org/packages/php-language-server/
-
-Then in `kak-lsp.toml` add
-
-```toml
-[language.php]
-filetypes = ["php"]
-roots = ["composer.json"]
-command = "php"
-args = ["path/to/php-language-server.php"]
-```
-
-Where you change `path/to/php-language-server.php` to the path to the `php-language-server.php` file. You can use `composer g show felixfbecker/language-server` to get the path to the global installation, then append `bin/php-language-server.php` to get the path.
-
-### PHP (Psalm)
-
-Install it to your project according to the [installation instructions](https://psalm.dev/docs/running_psalm/installation/). Once installed, you can configure your `kak-lsp.toml` as follows:
-
-```toml
-[language.php]
-filetypes = ["php"]
-roots     = ["composer.json"]
-command   = "php"
-args      = ["vendor/bin/psalm-language-server"]
-```
-
-Despite not being an absolute path, this will still work as the context of execution of the `php` command is where your `composer.json` file is.
 
 ### Bash
 
@@ -303,14 +174,6 @@ Install the [D Language Server](https://github.com/d-language-server/dls/blob/v0
 - Server: [nimlsp](https://github.com/PMunch/nimlsp)
 
 `nimble install nimlsp`
-
-```toml
-[language.nim]
-filetypes = ["nim"]
-roots = ["*.nimble", ".git"]
-command = "nimlsp"
-args = ["path/to/nim/installation"] # optional (if installed from nimble or path wasn't provided at compiletime)
-```
 
 ### Elm
 
@@ -362,16 +225,6 @@ npm install -g yaml-language-server
 ```
 npm install -g svelte-language-server
 ```
-
-```toml
-[language.svelte]
-filetypes = ["svelte"]
-roots = ["package.json"]
-command = "svelteserver"
-args = ["--stdio"]
-```
-
-Then make sure that you have [svelte support](https://github.com/mawww/kakoune/pull/3859) in kakoune or set the `filetypes = ["html"]`
 
 ### Zig
 
