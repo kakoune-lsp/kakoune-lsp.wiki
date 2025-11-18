@@ -234,12 +234,18 @@ Server: [zls](https://github.com/zigtools/zls), see also https://github.com/zigt
 
 Requires [netcat](http://netcat.sourceforge.net/).
 
-```toml
-[language.gdscript]
-filetypes = ["gd", "gdscript"]
-roots = [".import"]
-command = "nc"
-args = ["localhost", "6008"]
+Use the following hook:
+
+```kak
+hook global BufSetOption filetype=gdscript %{
+    set-option buffer lsp_servers %{
+        [gdscript]
+        filetypes = ["gdscript"]
+        root_globs = [".import"]
+        command = "nc"
+        args = ["localhost", "6005"]
+    }
+}
 ```
 
 ### Dhall
